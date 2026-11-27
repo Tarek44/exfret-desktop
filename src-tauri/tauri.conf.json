@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "ExFret",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "identifier": "com.exfret.desktop",
   "build": {
     "frontendDist": "https://app.exfret.com"
@@ -51,6 +51,18 @@
         "languages": [
           "French"
         ]
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDgyODQ4QjdGNzBCRjU0MDEKUldRQlZMOXdmNHVFZ3Y2WnVHTms4UWR5ZVNLUkJ4MElRVzlkZmhtM1JDWndxeXNTQzVjMWh5V3MK",
+      "endpoints": [
+        "https://github.com/Tarek44/exfret-desktop/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
       }
     }
   }
