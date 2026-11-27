@@ -1,6 +1,6 @@
 [package]
 name = "exfret"
-version = "1.0.0"
+version = "1.0.1"
 description = "ExFret, la bourse de fret au Maroc"
 authors = ["EXFRET SARL"]
 edition = "2021"
