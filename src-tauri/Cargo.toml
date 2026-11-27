@@ -1,6 +1,6 @@
 [package]
 name = "exfret"
-version = "1.0.1"
+version = "1.0.2"
 description = "ExFret, la bourse de fret au Maroc"
 authors = ["EXFRET SARL"]
 edition = "2021"
@@ -10,6 +10,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
 
 [profile.release]
 strip = true
