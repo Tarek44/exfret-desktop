@@ -1,0 +1,12 @@
+{
+  "name": "exfret-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Application de bureau ExFret (Mac et Windows), fenetre native sur app.exfret.com",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

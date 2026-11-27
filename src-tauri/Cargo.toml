@@ -1,0 +1,18 @@
+[package]
+name = "exfret"
+version = "1.0.0"
+description = "ExFret, la bourse de fret au Maroc"
+authors = ["EXFRET SARL"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "s"
+codegen-units = 1

@@ -1,0 +1,61 @@
+# Fabrique l'application de bureau ExFret pour Mac (Apple Silicon et Intel, un seul .dmg)
+# et pour Windows (installateur .exe), puis la publie dans une version GitHub.
+# Lancement : onglet Actions > "Publier ExFret bureau" > Run workflow, ou a chaque envoi sur la branche main.
+name: Publier ExFret bureau
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  fabriquer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target universal-apple-darwin
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+          - platform: windows-latest
+            args: ''
+            rust_targets: ''
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Outils Tauri
+        run: npm install
+
+      - name: Icones depuis le logo officiel de app.exfret.com
+        shell: bash
+        run: |
+          curl -fsSL https://app.exfret.com/icon-512.png -o app-icon.png
+          npx tauri icon app-icon.png
+
+      - name: Fabrication et publication
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: ExFret __VERSION__
+          releaseBody: Application de bureau ExFret pour Mac et Windows.
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}
