@@ -42,9 +42,11 @@ jobs:
       - name: Outils Tauri
         run: npm install
 
-      - name: Icones depuis l'embleme officiel ExFret (dossier icones du depot)
+      - name: Icones depuis le logo officiel de app.exfret.com (source unique, comme FretCom)
         shell: bash
-        run: npx tauri icon icones/icon-512.png
+        run: |
+          curl -fsSL https://app.exfret.com/icon-512.png -o app-icon.png
+          npx tauri icon app-icon.png
 
       - name: Fabrication et publication
         uses: tauri-apps/tauri-action@v0
